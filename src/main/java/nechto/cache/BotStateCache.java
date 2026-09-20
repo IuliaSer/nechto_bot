@@ -26,4 +26,8 @@ public class BotStateCache {
     public BotState getOrCreate(long userId, Supplier<BotState> supplier) {
         return map.computeIfAbsent(userId, id -> supplier.get());
     }
+
+    public void clear() {
+        map.clear();
+    }
 }

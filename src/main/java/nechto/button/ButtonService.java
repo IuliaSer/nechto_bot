@@ -8,9 +8,9 @@ public interface ButtonService {
 
     void deactivateButtons(String... names);
 
-//    void deactivateAllButtons();
-
     void putButtonsToButtonCache(String... buttons);
 
     void deactivateAllPickedUserButtons(CallbackQuery callbackQuery);
+
+    void clearCache();
 }

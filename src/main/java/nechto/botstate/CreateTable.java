@@ -65,6 +65,7 @@ public class CreateTable implements BotState {
 
         tableSaved.getGames().add(gameSaved);
         tableService.save(tableSaved);
+
         tableAdminCache.saveAdminTable(adminId, tableId);
 
         qrCodeGenerator.generateQrCode(String.valueOf(tableId), String.valueOf(adminId));

@@ -19,4 +19,7 @@ public class ButtonsCache {
         map.put(buttonId, status);
     }
 
+    public void clear() {
+        map.clear();
+    }
 }

@@ -48,8 +48,7 @@ public class Table {
             name = "table_users",
             schema = "nechto",
             joinColumns = @JoinColumn(name = "table_id"),
-            inverseJoinColumns = @JoinColumn(name = "user_id")
-    )
+            inverseJoinColumns = @JoinColumn(name = "user_id"))
     private List<User> currentUsers;
 
     @Fetch(FetchMode.JOIN)

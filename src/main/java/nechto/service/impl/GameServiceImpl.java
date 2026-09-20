@@ -11,7 +11,6 @@ import nechto.exception.EntityAlreadyExistsException;
 import nechto.exception.EntityNotFoundException;
 import nechto.mappers.GameMapper;
 import nechto.repository.GameRepository;
-import nechto.repository.TableRepository;
 import nechto.repository.UserRepository;
 import nechto.service.GameService;
 import org.springframework.stereotype.Service;
@@ -30,8 +29,6 @@ public class GameServiceImpl implements GameService {
     private final GameRepository gameRepository;
 
     private final UserRepository userRepository;
-
-    private final TableRepository tableRepository;
 
     private final GameMapper gameMapper;
 

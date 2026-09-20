@@ -3,6 +3,7 @@ package nechto.button.count;
 import lombok.RequiredArgsConstructor;
 import nechto.button.Button;
 import nechto.button.ButtonService;
+import nechto.cache.BotStateCache;
 import nechto.exception.FlamethrowerDisbalanceException;
 import nechto.service.ScoresService;
 import nechto.cache.ScoresStateCache;
@@ -21,6 +22,7 @@ public class EndGameButton implements Button {
     private final ScoresService scoresService;
     private final ScoresStateCache scoresStateCache;
     private final ButtonService buttonService;
+    private final BotStateCache botStateCache;
 
     @Override
     public nechto.enums.Button getButton() {
@@ -42,6 +44,9 @@ public class EndGameButton implements Button {
         }
 
         scoresStateCache.get(userId).setGameIsFinished(true);
+
+        buttonService.clearCache();
+        botStateCache.clear();
 
         return getSendMessage(userId, "Успешно посчитано");
     }

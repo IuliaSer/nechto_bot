@@ -44,7 +44,7 @@ public class UserServiceImpl implements UserService {
         return userMapper.convertToResponseUserDto(user);
     }
 
-    @Override //mb ubrat
+    @Override
     public Optional<UserDto> findByIdUserDto(Long id) {
         return userRepository.findById(id).map(userMapper::convertToResponseUserDto);
     }
@@ -61,13 +61,6 @@ public class UserServiceImpl implements UserService {
                 .map(userMapper::convertToResponseUserDto)
                 .toList();
     }
-
-//    @Override
-//    public Optional<ResponseUserDto> getByIdOrThrow(Long id) {
-//        User user = userRepository.findById(id)
-//                .orElseThrow(() -> new EntityNotFoundException("Пользователь не найден"));
-//        return Optional.ofNullable(userMapper.convertToResponseUserDto(user));
-//    }
 
     @Override
     public List<UserDto> findAll() {

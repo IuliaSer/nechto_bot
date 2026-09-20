@@ -10,15 +10,6 @@ public interface UserRepository extends JpaRepository<User, Long> {
     User findByUsername(String username);
 
     @Query(value = """
-        SELECT u.id, u.name, u.username, u.password, u.authority
-        FROM USERS u
-        INNER JOIN SCORES s ON u.id = s.user_id
-        GROUP BY u.id
-        ORDER BY COUNT(u.id) DESC
-    """, nativeQuery = true)
-    List<User> findAllOrderedByGameAmount();
-
-    @Query(value = """
         SELECT u.id, u.name, u.username, u.authority
         FROM USERS u
         INNER JOIN SCORES s ON u.id = s.user_id

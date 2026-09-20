@@ -32,8 +32,7 @@ public class ScoresServiceImpl implements ScoresService {
     @Override
     public Scores findByUserIdAndGameId(long userId, long gameId) {
         return scoresRepository.findByUserIdAndGameId(userId, gameId)
-                .orElseThrow(() -> new EntityNotFoundException(
-                        format("Для введенного пользователя отсутствуют очки", userId, gameId)));
+                .orElseThrow(() -> new EntityNotFoundException("Для введенного пользователя отсутствуют очки"));
     }
 
     @Override

@@ -23,4 +23,8 @@ public class TableQrCodeCache {
         }
         return qrCode;
     }
+
+    public void clear() {
+        map.clear();
+    }
 }

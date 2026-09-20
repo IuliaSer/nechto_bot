@@ -23,4 +23,8 @@ public class ScoresStateCache {
         }
         return cachedScoresDto;
     }
+
+    public void clear() {
+        map.clear();
+    }
 }

@@ -16,7 +16,6 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-import static java.lang.String.format;
 import static nechto.enums.BotState.CREATE_GAME;
 import static nechto.utils.BotUtils.getSendMessage;
 
@@ -46,10 +45,10 @@ public class CreateGame implements BotState {
         scoresStateCache.get(adminId).setGameId(gameId);
         scoresStateCache.get(adminId).setGameIsFinished(false);
 
-        //в игру и за стол добавили игроков
+        //в игру добавили игроков за столом
         List<User> users = table.getCurrentUsers();
         gameService.addUsers(gameId, users);
 
-        return getSendMessage(adminId, format("Успешно создана игра"));
+        return getSendMessage(adminId, "Успешно создана игра");
     }
 }

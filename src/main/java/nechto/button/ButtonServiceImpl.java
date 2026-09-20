@@ -39,6 +39,11 @@ public class ButtonServiceImpl implements ButtonService {
     public void deactivateAllPickedUserButtons(CallbackQuery callbackQuery) {
         buttonsCache.getMap().keySet().stream()
                 .filter(b -> b.startsWith(PICKED_USER_BUTTON.name()))
-                .forEach(b -> buttonsCache.put(getButtonNameWithMessageId(callbackQuery, b), false));
+                .forEach(b -> buttonsCache.put(b, false));
+    }
+
+    @Override
+    public void clearCache() {
+        buttonsCache.getMap().clear();
     }
 }

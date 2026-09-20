@@ -23,4 +23,8 @@ public class TableAdminCache {
         }
         return tableId;
     }
+
+    public void clear() {
+        map.clear();
+    }
 }

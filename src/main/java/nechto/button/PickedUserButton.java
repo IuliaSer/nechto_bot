@@ -1,7 +1,6 @@
 package nechto.button;
 
 import lombok.RequiredArgsConstructor;
-import nechto.cache.ButtonsCache;
 import nechto.cache.ScoresStateCache;
 import nechto.dto.CachedScoresDto;
 import nechto.dto.UserDto;
@@ -24,7 +23,6 @@ public class PickedUserButton implements Button {
     private final InlineKeyboardService inlineKeyboardService;
     private final ScoresService scoresService;
     private final ButtonService buttonService;
-    private final ButtonsCache buttonsCache;
 
     @Override
     public nechto.enums.Button getButton() {
@@ -45,6 +43,7 @@ public class PickedUserButton implements Button {
         users.removeIf(user -> user.getId().equals(userIdToCount));
 
         buttonService.deactivateAllPickedUserButtons(callbackQuery);
+
         return scoresStateCache.get(userId).getCommandStatus().equals(CommandStatus.NECHTO_WIN) ?
                 inlineKeyboardService.returnButtonsWithRolesForNechtoWin(userId) :
                 inlineKeyboardService.returnButtonsWithRolesForHumanWin(userId);

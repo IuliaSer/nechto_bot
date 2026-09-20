@@ -25,6 +25,6 @@ public class GiveNameToTableStart implements BotState {
         long adminId = message.getFrom().getId();
 
         botStateCache.saveBotState(adminId, GIVE_NAME_TO_TABLE);
-        return getSendMessage(adminId, "Введите название для вашего стола");
+        return getSendMessage(adminId, "Введите название для вашего стола: ");
     }
 }
