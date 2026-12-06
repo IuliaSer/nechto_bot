@@ -12,8 +12,8 @@ import java.util.concurrent.ConcurrentHashMap;
 public class SessionCache {
     private final Map<Long, SessionDto> map = new ConcurrentHashMap<>();
 
-    public void put(long adminId) {
-        map.put(adminId, new SessionDto());
+    public void put(long tableId) {
+        map.put(tableId, new SessionDto());
     }
 
     public SessionDto get(long adminId) {

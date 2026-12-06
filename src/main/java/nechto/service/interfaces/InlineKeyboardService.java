@@ -1,4 +1,4 @@
-package nechto.service;
+package nechto.service.interfaces;
 
 import nechto.button.picked.PickedUserButton;
 import nechto.dto.SessionDto;

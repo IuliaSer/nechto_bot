@@ -2,9 +2,9 @@ package nechto.button.picked;
 
 import nechto.cache.SessionCache;
 import nechto.mappers.UserMapper;
-import nechto.service.InlineKeyboardService;
-import nechto.service.ScoresService;
-import nechto.service.UserService;
+import nechto.service.interfaces.InlineKeyboardService;
+import nechto.service.interfaces.ScoresService;
+import nechto.service.interfaces.UserService;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.methods.BotApiMethod;
 import org.telegram.telegrambots.meta.api.objects.CallbackQuery;
@@ -33,7 +33,7 @@ public class PickedVictimButton extends PickedOneTimeButton {
         super.onButtonPressed(callbackQuery, userId);
 
         return getEditMessageReplyMarkup(userId, callbackQuery.getMessage().getMessageId(),
-                inlineKeyboardService.returnButtonsToChooseUser(userId, NEXT_VICTIM_BUTTON, this));
+                inlineKeyboardService.returnButtonsToChooseUser(userId, END_GAME_BUTTON, this));
 
     }
 

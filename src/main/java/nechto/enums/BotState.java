@@ -7,6 +7,8 @@ public enum BotState {
     GIVE_NAME_TO_TABLE,
     COUNT,
     ADD_USER,
+    ADD_USER_BY_HAND_START,
+    ADD_USER_BY_HAND,
     START_REGISTRATION,
     REGISTRATION,
     START,

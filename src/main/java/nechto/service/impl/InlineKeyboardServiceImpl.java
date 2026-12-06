@@ -7,7 +7,7 @@ import nechto.dto.SessionDto;
 import nechto.dto.UserDto;
 import nechto.entity.Table;
 import nechto.enums.Button;
-import nechto.service.InlineKeyboardService;
+import nechto.service.interfaces.InlineKeyboardService;
 import nechto.utils.InlineKeyboardUtils;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.InlineKeyboardMarkup;

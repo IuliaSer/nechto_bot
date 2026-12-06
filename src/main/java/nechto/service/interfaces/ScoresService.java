@@ -1,4 +1,4 @@
-package nechto.service;
+package nechto.service.interfaces;
 
 import nechto.dto.ScoresDto;
 import nechto.entity.Scores;

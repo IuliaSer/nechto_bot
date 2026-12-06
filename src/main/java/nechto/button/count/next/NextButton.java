@@ -6,7 +6,7 @@
  import nechto.dto.SessionDto;
  import nechto.dto.UserDto;
  import nechto.enums.Status;
- import nechto.service.ScoresService;
+ import nechto.service.interfaces.ScoresService;
  import org.springframework.stereotype.Component;
  import org.telegram.telegrambots.meta.api.methods.BotApiMethod;
  import org.telegram.telegrambots.meta.api.objects.CallbackQuery;

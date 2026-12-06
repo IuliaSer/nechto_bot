@@ -6,8 +6,8 @@
  import nechto.dto.SessionDto;
  import nechto.dto.UserDto;
  import nechto.enums.Authority;
- import nechto.service.MenuService;
- import nechto.service.UserService;
+ import nechto.service.interfaces.MenuService;
+ import nechto.service.interfaces.UserService;
  import org.springframework.stereotype.Component;
  import org.telegram.telegrambots.meta.api.methods.BotApiMethod;
  import org.telegram.telegrambots.meta.api.objects.CallbackQuery;

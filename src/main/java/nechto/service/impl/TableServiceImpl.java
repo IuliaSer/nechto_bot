@@ -4,7 +4,7 @@ import lombok.AllArgsConstructor;
 import nechto.entity.Table;
 import nechto.exception.EntityNotFoundException;
 import nechto.repository.TableRepository;
-import nechto.service.TableService;
+import nechto.service.interfaces.TableService;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;

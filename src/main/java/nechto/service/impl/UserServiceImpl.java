@@ -9,7 +9,7 @@ import nechto.exception.EntityNotFoundException;
 import nechto.exception.EntityAlreadyExistsException;
 import nechto.mappers.UserMapper;
 import nechto.repository.UserRepository;
-import nechto.service.UserService;
+import nechto.service.interfaces.UserService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

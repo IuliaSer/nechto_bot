@@ -1,7 +1,7 @@
 package nechto.service.impl;
 
 import lombok.RequiredArgsConstructor;
-import nechto.service.CalendarInlineKeyboardService;
+import nechto.service.interfaces.CalendarInlineKeyboardService;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.InlineKeyboardMarkup;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.buttons.InlineKeyboardButton;

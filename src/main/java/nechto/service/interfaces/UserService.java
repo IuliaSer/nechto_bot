@@ -1,4 +1,4 @@
-package nechto.service;
+package nechto.service.interfaces;
 
 import jakarta.validation.Valid;
 import nechto.dto.request.RequestUserDto;

@@ -6,9 +6,9 @@ import nechto.cache.SessionCache;
 import nechto.dto.SessionDto;
 import nechto.dto.UserDto;
 import nechto.entity.Scores;
-import nechto.service.InlineKeyboardService;
-import nechto.service.ScoresService;
-import nechto.service.UserService;
+import nechto.service.interfaces.InlineKeyboardService;
+import nechto.service.interfaces.ScoresService;
+import nechto.service.interfaces.UserService;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.methods.BotApiMethod;
 import org.telegram.telegrambots.meta.api.objects.Message;
@@ -18,7 +18,6 @@ import java.util.List;
 
 import static nechto.enums.BotState.CHANGE_GAME;
 import static nechto.enums.Button.NEXT_NECHTO_BUTTON;
-import static nechto.utils.BotUtils.getEditMessageWithInlineMarkup;
 import static nechto.utils.BotUtils.getSendMessage;
 
 @RequiredArgsConstructor

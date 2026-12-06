@@ -12,7 +12,7 @@ import nechto.exception.EntityNotFoundException;
 import nechto.mappers.GameMapper;
 import nechto.repository.GameRepository;
 import nechto.repository.UserRepository;
-import nechto.service.GameService;
+import nechto.service.interfaces.GameService;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;

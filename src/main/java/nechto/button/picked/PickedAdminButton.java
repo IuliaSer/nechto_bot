@@ -2,8 +2,8 @@ package nechto.button.picked;
 
 import nechto.cache.SessionCache;
 import nechto.mappers.UserMapper;
-import nechto.service.InlineKeyboardService;
-import nechto.service.UserService;
+import nechto.service.interfaces.InlineKeyboardService;
+import nechto.service.interfaces.UserService;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.methods.BotApiMethod;
 import org.telegram.telegrambots.meta.api.objects.CallbackQuery;

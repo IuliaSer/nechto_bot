@@ -1,4 +1,4 @@
-package nechto.service;
+package nechto.service.interfaces;
 
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.InlineKeyboardMarkup;
 

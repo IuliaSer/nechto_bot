@@ -7,12 +7,11 @@
  import nechto.cache.TableAdminCache;
  import nechto.dto.SessionDto;
  import nechto.dto.UserDto;
- import nechto.entity.Scores;
  import nechto.entity.Table;
  import nechto.repository.ScoresRepository;
- import nechto.service.ScoresService;
- import nechto.service.TableService;
- import nechto.service.UserService;
+ import nechto.service.interfaces.ScoresService;
+ import nechto.service.interfaces.TableService;
+ import nechto.service.interfaces.UserService;
  import org.springframework.stereotype.Component;
  import org.telegram.telegrambots.meta.api.methods.BotApiMethod;
  import org.telegram.telegrambots.meta.api.objects.CallbackQuery;

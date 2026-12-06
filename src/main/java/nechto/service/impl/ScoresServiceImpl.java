@@ -8,7 +8,7 @@ import nechto.enums.Status;
 import nechto.exception.EntityNotFoundException;
 import nechto.mappers.ScoresMapper;
 import nechto.repository.ScoresRepository;
-import nechto.service.ScoresService;
+import nechto.service.interfaces.ScoresService;
 import nechto.status.StatusProcessor;
 import org.springframework.stereotype.Service;
 

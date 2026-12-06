@@ -7,8 +7,8 @@ import nechto.dto.SessionDto;
 import nechto.dto.request.RequestGameDto;
 import nechto.entity.Table;
 import nechto.entity.User;
-import nechto.service.GameService;
-import nechto.service.TableService;
+import nechto.service.interfaces.GameService;
+import nechto.service.interfaces.TableService;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.methods.BotApiMethod;
 import org.telegram.telegrambots.meta.api.objects.Message;
@@ -41,7 +41,7 @@ public class CreateGame implements BotState {
         RequestGameDto requestGameDto = new RequestGameDto(LocalDateTime.now(), new ArrayList<>(), table);
 
         long gameId = gameService.save(requestGameDto).getId();
-        sessionCache.put(adminId);
+        sessionCache.put(tableId);
         SessionDto sessionDto = sessionCache.get(adminId);
         sessionDto.setGameId(gameId);
         sessionDto.setGameIsFinished(false);

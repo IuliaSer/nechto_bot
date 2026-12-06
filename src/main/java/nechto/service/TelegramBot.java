@@ -7,6 +7,8 @@ import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import nechto.dto.UserDto;
 import nechto.enums.Authority;
+import nechto.service.interfaces.MenuService;
+import nechto.service.interfaces.UserService;
 import org.telegram.telegrambots.meta.api.methods.BotApiMethod;
 import org.telegram.telegrambots.meta.api.methods.updates.SetWebhook;
 import org.telegram.telegrambots.meta.api.objects.Update;
@@ -53,5 +55,4 @@ public class TelegramBot extends SpringWebhookBot {
             return getSendMessage(userId, e.getMessage());
         }
     }
-
 }

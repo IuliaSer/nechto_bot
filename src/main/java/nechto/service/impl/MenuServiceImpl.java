@@ -2,8 +2,8 @@ package nechto.service.impl;
 
 import lombok.RequiredArgsConstructor;
 import nechto.enums.Authority;
-import nechto.service.MenuService;
-import nechto.service.TelegramFeignClient;
+import nechto.service.interfaces.MenuService;
+import nechto.service.interfaces.TelegramFeignClient;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.telegram.telegrambots.meta.api.methods.commands.SetMyCommands;
@@ -39,7 +39,8 @@ public class MenuServiceImpl implements MenuService {
           cmd("/change_game", "изменить последнюю игру"),
           cmd("/become_tables_admin", "стать админом этого стола"),
           cmd("/delete_player", "убрать игрока из стола"),
-          cmd("/give_name_to_table", "изменить название стола")
+          cmd("/give_name_to_table", "изменить название стола"),
+          cmd("/add_user", "добавить пользователя за стол")
   );
 
   private static final List<BotCommand> OWNER_ONLY = List.of(

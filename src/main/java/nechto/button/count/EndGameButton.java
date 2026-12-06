@@ -6,7 +6,7 @@ import nechto.button.ButtonService;
 import nechto.cache.BotStateCache;
 import nechto.cache.SessionCache;
 import nechto.exception.FlamethrowerDisbalanceException;
-import nechto.service.ScoresService;
+import nechto.service.interfaces.ScoresService;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.methods.BotApiMethod;
 import org.telegram.telegrambots.meta.api.objects.CallbackQuery;

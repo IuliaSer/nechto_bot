@@ -1,8 +1,8 @@
 package nechto.config;
 
 import lombok.RequiredArgsConstructor;
-import nechto.service.MenuService;
-import nechto.service.UserService;
+import nechto.service.interfaces.MenuService;
+import nechto.service.interfaces.UserService;
 import nechto.service.TelegramBot;
 import nechto.service.TelegramFacade;
 import org.springframework.context.annotation.Bean;

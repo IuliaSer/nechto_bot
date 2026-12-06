@@ -2,7 +2,7 @@ package nechto.botstate.calendar;
 
 import lombok.RequiredArgsConstructor;
 import nechto.botstate.BotState;
-import nechto.service.CalendarInlineKeyboardService;
+import nechto.service.interfaces.CalendarInlineKeyboardService;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.methods.BotApiMethod;
 import org.telegram.telegrambots.meta.api.objects.Message;

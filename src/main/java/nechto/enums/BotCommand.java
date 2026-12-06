@@ -12,6 +12,7 @@ public enum BotCommand {
     CREATE_TABLE("^/create_table$", EnumSet.of(ROLE_ADMIN, ROLE_OWNER), BotState.CREATE_TABLE),
     REGISTER("^/register$", EnumSet.allOf(Authority.class), BotState.START_REGISTRATION),
     START_ADD("^/start\\s+add.*$", EnumSet.allOf(Authority.class), BotState.ADD_USER),
+    ADD("^/add_user$", EnumSet.allOf(Authority.class), BotState.ADD_USER_BY_HAND_START),
     START_COUNT("^/count$", EnumSet.of(ROLE_ADMIN, ROLE_OWNER), BotState.COUNT),
     SHOW_RESULTS("^/results_for_a_game$", EnumSet.allOf(Authority.class), BotState.SHOW_RESULTS),
     SHOW_RESULTS_FOR_A_DAY("^/results_for_a_day$", EnumSet.allOf(Authority.class), BotState.SHOW_RESULTS_FOR_A_DAY),

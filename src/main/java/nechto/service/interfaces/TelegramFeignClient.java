@@ -1,4 +1,4 @@
-package nechto.service;
+package nechto.service.interfaces;
 
 import nechto.config.TelegramFeignConfig;
 import org.springframework.cloud.openfeign.FeignClient;

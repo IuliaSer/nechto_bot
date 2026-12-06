@@ -2,8 +2,8 @@ package nechto.botstate;
 
 import lombok.RequiredArgsConstructor;
 import nechto.entity.Table;
-import nechto.service.InlineKeyboardService;
-import nechto.service.TableService;
+import nechto.service.interfaces.InlineKeyboardService;
+import nechto.service.interfaces.TableService;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.methods.BotApiMethod;
 import org.telegram.telegrambots.meta.api.objects.Message;
