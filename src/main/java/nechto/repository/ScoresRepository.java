@@ -1,8 +1,10 @@
 package nechto.repository;
 
+import jakarta.transaction.Transactional;
 import nechto.dto.AggregateScoresDto;
 import nechto.entity.Scores;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -28,4 +30,16 @@ public interface ScoresRepository extends JpaRepository<Scores, Long> {
     group by s.user.username
     """)
     List<AggregateScoresDto> aggregateByUserBetween(@Param("start") LocalDateTime start, @Param("end") LocalDateTime end);
+
+    @Modifying
+    @Transactional
+    @Query("""
+    delete from Scores s
+    where s.user.id = :userId
+      and s.game.id = :gameId
+    """)
+    int deleteByUser_IdAndGame_Id(Long userId, Long gameId);
+
+    void deleteById(Long id);
+
 }

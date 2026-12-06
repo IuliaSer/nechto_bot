@@ -2,7 +2,7 @@ package nechto.button.calendar;
 
 import lombok.RequiredArgsConstructor;
 import nechto.button.Button;
-import nechto.service.InlineKeyboardService;
+import nechto.service.CalendarInlineKeyboardService;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.methods.BotApiMethod;
 import org.telegram.telegrambots.meta.api.objects.CallbackQuery;
@@ -16,7 +16,7 @@ import static nechto.utils.BotUtils.getEditMessageWithInlineMarkup;
 @RequiredArgsConstructor
 @Component
 public class CalnavButton implements Button {
-    private final InlineKeyboardService inlineKeyboardService;
+    private final CalendarInlineKeyboardService calendarInlineKeyboardService;
 
     @Override
     public nechto.enums.Button getButton() {
@@ -28,6 +28,6 @@ public class CalnavButton implements Button {
         YearMonth target = YearMonth.parse(callbackQuery.getData().substring(CALNAV_BUTTON.name().length() + 1));
         return getEditMessageWithInlineMarkup(userId, callbackQuery.getMessage().getMessageId(),
                 String.format("Вы выбрали месяц %s", target.getMonth()),
-                inlineKeyboardService.buildCalendar(userId, target, Locale.forLanguageTag("ru")));
+                calendarInlineKeyboardService.buildCalendar(userId, target, Locale.forLanguageTag("ru")));
     }
 }

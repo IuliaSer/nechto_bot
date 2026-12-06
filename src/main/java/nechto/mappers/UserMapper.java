@@ -10,11 +10,11 @@ import java.util.List;
 
 @Mapper(componentModel = "spring")
 public interface UserMapper {
-    UserDto convertToResponseUserDto(User user);
+    UserDto convertToUserDto(User user);
 
     @Mapping(target = "authority", constant = "ROLE_USER")
     User convertToUser(RequestUserDto userDto);
 
-    List<UserDto> convertToListOfResponseUserDto(List<User> users);
+    List<UserDto> convertToListOfUserDto(List<User> users);
 
 }

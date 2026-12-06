@@ -15,25 +15,25 @@ public class LastContaminated implements Status {
 
     @Override
     public float count(List<nechto.enums.Status> statuses, List<Scores> scoresList) {
-        float scores = 0;
-        int amountOfWinners = 0;
-        int amountOfContaminated = 0;
-        if (statuses.contains(WON)) {
-            scores += 1;
-        }
-        for (Scores score : scoresList) {
-            List<nechto.enums.Status> statusList = score.getStatuses();
-            if (statusList.contains(WON)) {
-                amountOfWinners++;
-            } else if (statusList.contains(CONTAMINATED)) {
-                amountOfContaminated++;
-            }
-        }
-        int diffBetweenContaminatedAndWinners = (NECHTO + amountOfContaminated) - amountOfWinners;
-        if (diffBetweenContaminatedAndWinners > 0) {
-            scores += diffBetweenContaminatedAndWinners;
-        }
-        return scores;
+//        float scores = 0;
+//        int amountOfWinners = 0;
+//        int amountOfContaminated = 0;
+//        if (statuses.contains(WON)) {
+//            scores += 1;
+//        }
+//        for (Scores score : scoresList) {
+//            List<nechto.enums.Status> statusList = score.getStatuses();
+//            if (statusList.contains(WON)) {
+//                amountOfWinners++;
+//            } else if (statusList.contains(CONTAMINATED)) {
+//                amountOfContaminated++;
+//            }
+//        }
+//        int diffBetweenContaminatedAndWinners = (NECHTO + amountOfContaminated) - amountOfWinners;
+//        if (diffBetweenContaminatedAndWinners > 0) {
+//            scores += diffBetweenContaminatedAndWinners;
+//        }
+        return 0;
     }
 
     @Override

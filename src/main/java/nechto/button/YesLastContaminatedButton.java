@@ -1,9 +1,8 @@
 package nechto.button;
 
 import lombok.RequiredArgsConstructor;
-import nechto.cache.ScoresStateCache;
-import nechto.dto.CachedScoresDto;
-import nechto.enums.Status;
+import nechto.cache.SessionCache;
+import nechto.dto.SessionDto;
 import nechto.service.InlineKeyboardService;
 import nechto.service.ScoresService;
 import org.springframework.stereotype.Component;
@@ -11,15 +10,15 @@ import org.telegram.telegrambots.meta.api.methods.BotApiMethod;
 import org.telegram.telegrambots.meta.api.objects.CallbackQuery;
 
 import static nechto.enums.Button.YES_LAST_CONTAMINATED_BUTTON;
-import static nechto.utils.BotUtils.getButtonNameWithMessageId;
+import static nechto.enums.Status.LAST_CONTAMINATED_LOOSE;
+import static nechto.utils.BotUtils.getEditMessageWithInlineMarkup;
 
 @RequiredArgsConstructor
 @Component
 public class YesLastContaminatedButton implements Button {
     private final InlineKeyboardService inlineKeyboardService;
     private final ScoresService scoresService;
-    private final ScoresStateCache scoresStateCache;
-    private final ButtonService buttonService;
+    private final SessionCache sessionCache;
 
     @Override
     public nechto.enums.Button getButton() {
@@ -27,14 +26,17 @@ public class YesLastContaminatedButton implements Button {
     }
 
     @Override
-    public BotApiMethod<?> onButtonPressed(CallbackQuery callbackQuery, Long userId) {
-        String buttonName = getButtonNameWithMessageId(callbackQuery, getButton());
-        CachedScoresDto cachedScoresDto = scoresStateCache.get(userId);
-        long userIdToCount = cachedScoresDto.getUserId();
-        long gameId = cachedScoresDto.getGameId();
+    public BotApiMethod<?> onButtonPressed(CallbackQuery callbackQuery, Long adminId) {
+        SessionDto sessionDto = sessionCache.get(adminId);
+        long userIdToCount = sessionDto.getLastContaminatedId().getId();
+        long gameId = sessionDto.getGameId();
 
-        scoresService.addStatus(Status.LAST_CONTAMINATED_LOOSE, userIdToCount, gameId);
-        buttonService.deactivateButtons(buttonName);
-        return inlineKeyboardService.returnButtonsForContaminated(userId);
+        scoresService.addStatus(LAST_CONTAMINATED_LOOSE, userIdToCount, gameId);
+
+        return getEditMessageWithInlineMarkup(
+                adminId,
+                callbackQuery.getMessage().getMessageId(),
+                "Кто кого сжег?",
+                inlineKeyboardService.returnButtonsToChooseBurnedAndFlamethrower(adminId));
     }
 }

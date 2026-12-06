@@ -7,13 +7,12 @@ import org.telegram.telegrambots.meta.api.methods.BotApiMethod;
 import org.telegram.telegrambots.meta.api.objects.CallbackQuery;
 
 import static nechto.enums.Button.NO_LAST_CONTAMINATED_BUTTON;
-import static nechto.utils.BotUtils.getButtonNameWithMessageId;
+import static nechto.utils.BotUtils.getEditMessageWithInlineMarkup;
 
 @RequiredArgsConstructor
 @Component
 public class NoLastContaminatedButton implements Button {
     private final InlineKeyboardService inlineKeyboardService;
-    private final ButtonService buttonService;
 
     @Override
     public nechto.enums.Button getButton() {
@@ -22,9 +21,11 @@ public class NoLastContaminatedButton implements Button {
 
     @Override
     public BotApiMethod<?> onButtonPressed(CallbackQuery callbackQuery, Long userId) {
-        String buttonName = getButtonNameWithMessageId(callbackQuery, getButton());
 
-        buttonService.deactivateButtons(buttonName);
-        return inlineKeyboardService.returnButtonsForContaminated(userId);
+        return getEditMessageWithInlineMarkup(
+                userId,
+                callbackQuery.getMessage().getMessageId(),
+                "Кто кого сжег?",
+                inlineKeyboardService.returnButtonsToChooseBurnedAndFlamethrower(userId));
     }
 }

@@ -1,7 +1,7 @@
 package nechto.botstate;
 
 import lombok.RequiredArgsConstructor;
-import nechto.cache.ScoresStateCache;
+import nechto.cache.SessionCache;
 import nechto.entity.Table;
 import nechto.service.GameService;
 import nechto.service.TableService;
@@ -18,7 +18,7 @@ import static nechto.utils.BotUtils.getSendMessage;
 @Component
 @RequiredArgsConstructor
 public class AddUser implements BotState {
-    private final ScoresStateCache scoresStateCache;
+    private final SessionCache sessionCache;
     private final TableService tableService;
     private final GameService gameService;
     private final UserService userService;
@@ -41,12 +41,11 @@ public class AddUser implements BotState {
         if (matcher.find()) {
             adminId = Long.parseLong(matcher.group());
         }
-        if (scoresStateCache.get(adminId).isGameIsFinished()) {
+        if (sessionCache.get(adminId).isGameIsFinished()) {
             return getSendMessage(userId, "Новая игра еще не создана!");
         }
 
         long gameId = gameService.findLastGameByTableId(tableId).getId();
-        scoresStateCache.get(adminId).setGameId(gameId);
 
         Table table = tableService.findById(tableId);
         table.getCurrentUsers().add(userService.findById(userId));

@@ -1,7 +1,7 @@
 package nechto.botstate;
 
 import lombok.RequiredArgsConstructor;
-import nechto.cache.ScoresStateCache;
+import nechto.cache.SessionCache;
 import nechto.cache.TableAdminCache;
 import nechto.dto.request.RequestGameDto;
 import nechto.entity.Game;
@@ -27,7 +27,7 @@ import static nechto.utils.BotUtils.getSendMessage;
 @Component
 public class CreateTable implements BotState {
     private final GameService gameService;
-    private final ScoresStateCache scoresStateCache;
+    private final SessionCache sessionCache;
     private final QrCodeGenerator qrCodeGenerator;
     private final TableService tableService;
     private final UserService userService;
@@ -70,9 +70,12 @@ public class CreateTable implements BotState {
 
         qrCodeGenerator.generateQrCode(String.valueOf(tableId), String.valueOf(adminId));
 
-        scoresStateCache.put(adminId);
-        scoresStateCache.get(adminId).setGameId(gameId);
-        scoresStateCache.get(adminId).setGameIsFinished(false);
+        sessionCache.put(adminId);
+        sessionCache.get(adminId).setGameId(gameId);
+        sessionCache.get(adminId).setGameIsFinished(false); //?
+
+        sessionCache.get(adminId).setSelectedUsers(new ArrayList<>());
+
         return getSendMessage(adminId, format("Отсканируй qr code, подтверди что играешь за столом %s", tableName));
     }
 }

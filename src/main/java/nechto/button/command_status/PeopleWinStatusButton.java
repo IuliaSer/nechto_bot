@@ -1,24 +1,24 @@
 package nechto.button.command_status;
 
-import nechto.button.ButtonService;
-import nechto.cache.ScoresStateCache;
+import lombok.AllArgsConstructor;
+import nechto.button.Button;
+import nechto.button.picked.PickedContaminatedButton;
+import nechto.cache.SessionCache;
 import nechto.service.InlineKeyboardService;
-import nechto.service.UserService;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.methods.BotApiMethod;
 import org.telegram.telegrambots.meta.api.objects.CallbackQuery;
 
+import static nechto.enums.Button.NEXT_CONTAMINATED_BUTTON;
 import static nechto.enums.CommandStatus.PEOPLE_WIN;
+import static nechto.utils.BotUtils.getEditMessageWithInlineMarkup;
 
+@AllArgsConstructor
 @Component
-public class PeopleWinStatusButton extends CommandStatusButton {
-    private final ScoresStateCache scoresStateCache;
-
-    public PeopleWinStatusButton(ScoresStateCache scoresStateCache, ButtonService buttonService,
-                                 InlineKeyboardService inlineKeyboardService, UserService userService) {
-        super(scoresStateCache, buttonService, inlineKeyboardService, userService);
-        this.scoresStateCache = scoresStateCache;
-    }
+public class PeopleWinStatusButton implements Button {
+    private final SessionCache sessionCache;
+    private final InlineKeyboardService inlineKeyboardService;
+    private final PickedContaminatedButton pickedContaminatedButton;
 
     @Override
     public nechto.enums.Button getButton() {
@@ -27,7 +27,10 @@ public class PeopleWinStatusButton extends CommandStatusButton {
 
     @Override
     public BotApiMethod<?> onButtonPressed(CallbackQuery callbackQuery, Long userId) {
-        scoresStateCache.get(userId).setCommandStatus(PEOPLE_WIN);
-        return super.onButtonPressed(callbackQuery, userId);
+        sessionCache.get(userId).setCommandStatus(PEOPLE_WIN);
+
+        return getEditMessageWithInlineMarkup(userId, callbackQuery.getMessage().getMessageId(),
+                "Выбери зараженных:",
+                inlineKeyboardService.returnButtonsToChooseUser(userId, NEXT_CONTAMINATED_BUTTON, pickedContaminatedButton));
     }
 }

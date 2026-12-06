@@ -38,7 +38,7 @@ public class GetQrCode implements BotState {
         telegramQrCodeSender.sendPhoto(
                 userId,
                 tableQrCodeCache.get(table.get().getAdmin().getId()),
-                "Сканируйте QR и начинайте",
+                "Отсканируй qr code, подтверди что играешь за столом",
                 "qr.png");
 
         return null;

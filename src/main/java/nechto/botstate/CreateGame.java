@@ -1,8 +1,9 @@
 package nechto.botstate;
 
 import lombok.RequiredArgsConstructor;
-import nechto.cache.ScoresStateCache;
+import nechto.cache.SessionCache;
 import nechto.cache.TableAdminCache;
+import nechto.dto.SessionDto;
 import nechto.dto.request.RequestGameDto;
 import nechto.entity.Table;
 import nechto.entity.User;
@@ -23,7 +24,7 @@ import static nechto.utils.BotUtils.getSendMessage;
 @Component
 public class CreateGame implements BotState {
     private final GameService gameService;
-    private final ScoresStateCache scoresStateCache;
+    private final SessionCache sessionCache;
     private final TableAdminCache tableAdminCache;
     private final TableService tableService;
 
@@ -40,10 +41,11 @@ public class CreateGame implements BotState {
         RequestGameDto requestGameDto = new RequestGameDto(LocalDateTime.now(), new ArrayList<>(), table);
 
         long gameId = gameService.save(requestGameDto).getId();
-
-        scoresStateCache.put(adminId);
-        scoresStateCache.get(adminId).setGameId(gameId);
-        scoresStateCache.get(adminId).setGameIsFinished(false);
+        sessionCache.put(adminId);
+        SessionDto sessionDto = sessionCache.get(adminId);
+        sessionDto.setGameId(gameId);
+        sessionDto.setGameIsFinished(false);
+        sessionDto.setSelectedUsers(new ArrayList<>());
 
         //в игру добавили игроков за столом
         List<User> users = table.getCurrentUsers();

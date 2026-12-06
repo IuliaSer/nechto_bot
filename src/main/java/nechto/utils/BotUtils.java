@@ -4,6 +4,7 @@ import lombok.extern.slf4j.Slf4j;
 import nechto.enums.Button;
 import org.telegram.telegrambots.meta.api.methods.AnswerCallbackQuery;
 import org.telegram.telegrambots.meta.api.methods.send.SendMessage;
+import org.telegram.telegrambots.meta.api.methods.updatingmessages.EditMessageReplyMarkup;
 import org.telegram.telegrambots.meta.api.methods.updatingmessages.EditMessageText;
 import org.telegram.telegrambots.meta.api.objects.CallbackQuery;
 import org.telegram.telegrambots.meta.api.objects.Update;
@@ -43,6 +44,15 @@ public class BotUtils {
         message.setChatId(String.valueOf(chatId));
         message.setMessageId(messageId);
         message.setText(text);
+        message.setReplyMarkup(inlineKeyboardMarkup);
+        return message;
+    }
+
+    public static EditMessageReplyMarkup getEditMessageReplyMarkup(long chatId, int messageId,
+                                                                   InlineKeyboardMarkup inlineKeyboardMarkup) {
+        EditMessageReplyMarkup message = new EditMessageReplyMarkup();
+        message.setChatId(String.valueOf(chatId));
+        message.setMessageId(messageId);
         message.setReplyMarkup(inlineKeyboardMarkup);
         return message;
     }

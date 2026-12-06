@@ -1,26 +1,29 @@
 package nechto.button.command_status;
 
-import nechto.button.ButtonService;
-import nechto.cache.ScoresStateCache;
+import lombok.RequiredArgsConstructor;
+import nechto.button.Button;
+import nechto.button.picked.PickedHumanButton;
+import nechto.cache.SessionCache;
+import nechto.dto.SessionDto;
+import nechto.dto.UserDto;
+import nechto.enums.Status;
 import nechto.service.InlineKeyboardService;
-import nechto.service.UserService;
+import nechto.service.ScoresService;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.methods.BotApiMethod;
 import org.telegram.telegrambots.meta.api.objects.CallbackQuery;
 
+import static nechto.enums.Button.NEXT_HUMAN_BUTTON;
 import static nechto.enums.Button.WIN_NECHTO_BUTTON;
-import static nechto.enums.CommandStatus.NECHTO_WIN;
+import static nechto.utils.BotUtils.getEditMessageWithInlineMarkup;
 
+@RequiredArgsConstructor
 @Component
-public class NechtoWinStatusButton extends CommandStatusButton {
-    private final ScoresStateCache scoresStateCache;
-    private final ButtonService buttonService;
-
-    public NechtoWinStatusButton(ScoresStateCache scoresStateCache, ButtonService buttonService, InlineKeyboardService inlineKeyboardService, UserService userService) {
-        super(scoresStateCache, buttonService, inlineKeyboardService, userService);
-        this.scoresStateCache = scoresStateCache;
-        this.buttonService = buttonService;
-    }
+public class NechtoWinStatusButton implements Button {
+    private final SessionCache sessionCache;
+    private final InlineKeyboardService inlineKeyboardService;
+    private final PickedHumanButton pickedHumanButton;
+    private final ScoresService scoresService;
 
     @Override
     public nechto.enums.Button getButton() {
@@ -29,8 +32,16 @@ public class NechtoWinStatusButton extends CommandStatusButton {
 
     @Override
     public BotApiMethod<?> onButtonPressed(CallbackQuery callbackQuery, Long userId) {
-        scoresStateCache.get(userId).setCommandStatus(NECHTO_WIN);
+        SessionDto sessionDto = sessionCache.get(userId);
+        long gameId = sessionDto.getGameId();
 
-        return super.onButtonPressed(callbackQuery, userId);
+        UserDto userDto = sessionDto.getAllUsers()
+                .stream()
+                .filter(u -> !sessionDto.getAllUsersWithoutNechto().contains(u))
+                .findFirst().get();
+        scoresService.addStatus(Status.WON, userDto.getId(), gameId);
+        return getEditMessageWithInlineMarkup(userId, callbackQuery.getMessage().getMessageId(),
+                "Выбери людей:",
+                inlineKeyboardService.returnButtonsToChooseUser(userId, NEXT_HUMAN_BUTTON, pickedHumanButton));
     }
 }

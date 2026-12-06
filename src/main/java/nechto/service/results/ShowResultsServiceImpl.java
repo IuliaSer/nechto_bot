@@ -1,13 +1,11 @@
 package nechto.service.results;
 
 import lombok.RequiredArgsConstructor;
-import nechto.cache.ScoresStateCache;
 import nechto.dto.AggregateScoresDto;
 import nechto.dto.ScoresInfoDto;
 import nechto.exception.EntityNotFoundException;
 import nechto.repository.ScoresRepository;
 import nechto.service.GameService;
-import nechto.service.ScoresService;
 import nechto.service.UserService;
 import nechto.utils.NumFmt;
 import org.springframework.stereotype.Service;
@@ -16,18 +14,14 @@ import org.telegram.telegrambots.meta.api.methods.BotApiMethod;
 import java.time.LocalDateTime;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Objects;
 
-import static nechto.enums.Authority.ROLE_USER;
 import static nechto.utils.BotUtils.getSendMessageWithMarkDown;
 
 @Service
 @RequiredArgsConstructor
 public class ShowResultsServiceImpl implements ShowResultsService {
     private final ScoresRepository scoresRepository;
-    private final ScoresService scoresService;
     private final GameService gameService;
-    private final ScoresStateCache scoresStateCache;
     private final UserService userService;
     private final ScoresDtoMapper scoresDtoMapper;
 

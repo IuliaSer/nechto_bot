@@ -19,7 +19,11 @@ public interface ScoresService {
 
     void deleteAllStatuses(Scores scores);
 
-    void deleteById(long id);
+    void deleteById(Long id);
+
+//    int deleteScoresById(Long id);
+
+    int deleteByUserIdAndGameId(Long userId, Long gameId);
 
     List<Scores> findAllByGameIds(List<Long> gameIds);
 }

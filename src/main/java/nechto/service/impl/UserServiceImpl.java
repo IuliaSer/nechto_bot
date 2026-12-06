@@ -32,7 +32,7 @@ public class UserServiceImpl implements UserService {
         if (userRepository.findByUsername(userDto.getUsername()) != null) {
             throw new EntityAlreadyExistsException(format("Пользователь с таким ником %s уже существует", userDto.getUsername()));
         }
-        return userMapper.convertToResponseUserDto(userRepository.save(userMapper.convertToUser(userDto)));
+        return userMapper.convertToUserDto(userRepository.save(userMapper.convertToUser(userDto)));
     }
 
     @Override
@@ -41,12 +41,12 @@ public class UserServiceImpl implements UserService {
         if (user == null) {
             throw new EntityNotFoundException(format("Пользователь с ником %s не существует", username));
         }
-        return userMapper.convertToResponseUserDto(user);
+        return userMapper.convertToUserDto(user);
     }
 
     @Override
     public Optional<UserDto> findByIdUserDto(Long id) {
-        return userRepository.findById(id).map(userMapper::convertToResponseUserDto);
+        return userRepository.findById(id).map(userMapper::convertToUserDto);
     }
 
     @Override
@@ -58,18 +58,18 @@ public class UserServiceImpl implements UserService {
     public List<UserDto> findAllAdmins() {
         return userRepository.findAll().stream()
                 .filter(u -> ROLE_ADMIN.equals(u.getAuthority()))
-                .map(userMapper::convertToResponseUserDto)
+                .map(userMapper::convertToUserDto)
                 .toList();
     }
 
     @Override
     public List<UserDto> findAll() {
-        return userMapper.convertToListOfResponseUserDto(userRepository.findAll());
+        return userMapper.convertToListOfUserDto(userRepository.findAll());
     }
 
     @Override
     public List<UserDto> findAllByGameId(Long gameId) {
-        return userMapper.convertToListOfResponseUserDto(userRepository.findAllByGameId(gameId));
+        return userMapper.convertToListOfUserDto(userRepository.findAllByGameId(gameId));
     }
 
     @Override
